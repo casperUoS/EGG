@@ -438,15 +438,15 @@ if __name__ == "__main__":
         print("Generating sample sketch...")
         val_loss, interaction = trainer.eval()
 
-        # symbolicity_loss, symbolicity_acc, semantic_cor = trainer.symbolicity_eval(epochs=10)
-        #
-        # print("Symbolicity score:", symbolicity_loss)
-        # print("Symbolicity accuracy:", symbolicity_acc)
-        # print("Semanticity score:", semantic_cor)
-        #
-        # wandb.log({"symbolicity_loss": symbolicity_loss})
-        # wandb.log({"symbolicity_acc": symbolicity_acc})
-        # wandb.log({"semantic_cor": semantic_cor})
+        symbolicity_loss, symbolicity_acc, semantic_cor = trainer.symbolicity_eval(epochs=10)
+        
+        print("Symbolicity score:", symbolicity_loss)
+        print("Symbolicity accuracy:", symbolicity_acc)
+        print("Semanticity score:", semantic_cor)
+        
+        wandb.log({"symbolicity_loss": symbolicity_loss})
+        wandb.log({"symbolicity_acc": symbolicity_acc})
+        wandb.log({"semantic_cor": semantic_cor})
 
         for sample_mode in ["all","single","double"]:
 
@@ -707,19 +707,19 @@ if __name__ == "__main__":
             )
 
 
-        axes_map[0][0].set_title("t-SNE: Referents (target images)")
+        axes_map[0][0].set_title("PCA: Referents (target images)")
         axes_map[0][0].legend(markerscale=2, fontsize=8)
         axes_map[0][0].axis("off")
 
-        axes_map[0][1].set_title("t-SNE: Utterances (sketches)")
+        axes_map[0][1].set_title("PCA: Utterances (sketches)")
         axes_map[0][1].legend(markerscale=2, fontsize=8)
         axes_map[0][1].axis("off")
 
-        axes_map[1][0].set_title("t-SNE: Referent Embeddings (Sender features features)")
+        axes_map[1][0].set_title("PCA: Referent Embeddings (Sender features features)")
         axes_map[1][0].legend(markerscale=2, fontsize=8)
         axes_map[1][0].axis("off")
 
-        axes_map[1][1].set_title("t-SNE: Utterances embeddings (Listener features)")
+        axes_map[1][1].set_title("PCA: Utterances embeddings (Listener features)")
         axes_map[1][1].legend(markerscale=2, fontsize=8)
         axes_map[1][1].axis("off")
 
